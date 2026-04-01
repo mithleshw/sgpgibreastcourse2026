@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGPGI BREAST COURSE AND IAES MIDCON 2026</title>
+    <style>
+        :root {
+            /* Official Aesthetics */
+            --maroon: #902766; /* Deep Maroon */
+            --pink: #e91e63;   /* Ribbon Pink */
+            --light-pink: #fce4ec;
+            --bg-gradient: linear-gradient(135deg, #fce4ec 0%, #ffffff 100%);
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --charcoal: #1e1e1e;
+            --muted: #5f6368;
+            --radius-lg: 16px;
+            --radius-md: 8px;
+            --shadow: 0 10px 15px -3px rgba(144, 39, 102, 0.1), 0 4px 6px -2px rgba(144, 39, 102, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--charcoal);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: var(--maroon);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .search-outer {
+            max-width: 600px;
+            margin: 20px auto 0;
+            position: relative;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 14px 20px 14px 45px;
+            border-radius: 30px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        #searchInput::placeholder { color: rgba(255,255,255,0.7); }
+        #searchInput:focus { background: rgba(255,255,255,0.25); outline: none; box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.3); }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            fill: white;
+            opacity: 0.8;
+        }
+
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 10px;
+            position: sticky;
+            top: 155px; /* Offset for header height */
+            z-index: 999;
+            background: rgba(252, 228, 236, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px -2px rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(144, 39, 102, 0.1);
+        }
+
+        .tab-btn {
+            background: white;
+            border: 2px solid var(--maroon);
+            color: var(--maroon);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
+            flex: 1;
+            max-width: 150px;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background: var(--maroon);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px 100px;
+        }
+
+        /* Time Block / Collapsible Section */
+        .time-block {
+            background: var(--glass-bg);
+            border-radius: var(--radius-lg);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid rgba(144, 39, 102, 0.1);
+            transition: var(--transition);
+        }
+
+        .time-header {
+            padding: 18px 24px;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: var(--transition);
+        }
+
+        .time-header:hover { background: #fafafa; }
+
+        .time-header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .time-tag {
+            background: var(--maroon);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .block-title {
+            font-weight: 700;
+            color: var(--maroon);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chevron {
+            width: 24px;
+            height: 24px;
+            fill: var(--maroon);
+            transition: transform 0.4s;
+        }
+
+        .time-block.collapsed .chevron { transform: rotate(-90deg); }
+        .time-block.collapsed .block-body { display: none; }
+
+        .block-body {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            border-top: 1px solid #f0f0f0;
+            animation: slideDown 0.4s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Session Card */
+        .session-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 20px;
+            border-top: 5px solid var(--pink);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: 100%;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .session-card.parallel { border-top-color: #f39c12; background: #fffcf5; }
+        .session-card.workshop { border-top-color: #2c3e50; background: #f8f9fa; }
+        .session-card.sponsored { border-top-color: #8e44ad; background: #fdf9ff; }
+        .session-card.break { border-top-color: #bdc3c7; background: #fcfcfc; opacity: 0.85; }
+
+        .status-badge {
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 4px;
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .type-main { background: var(--pink); color: white; }
+        .type-parallel { background: #f39c12; color: white; }
+        .type-workshop { background: #2c3e50; color: white; }
+        .type-sponsored { background: #8e44ad; color: white; }
+        .type-break { background: #bdc3c7; color: white; }
+
+        .session-title {
+            font-weight: 800;
+            color: var(--charcoal);
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        .session-venue {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--maroon);
+            font-weight: 600;
+            background: var(--light-pink);
+            padding: 4px 10px;
+            border-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .chairpersons {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            padding: 10px;
+            background: #fdf2f7;
+            border-radius: 6px;
+            border-left: 3px solid var(--maroon);
+        }
+
+        .chairpersons strong { color: var(--maroon); display: block; margin-bottom: 2px; }
+
+        .sub-list {
+            margin-top: 5px;
+            list-style: none;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sub-item {
+            padding-left: 15px;
+            border-left: 3px solid var(--pink);
+            position: relative;
+        }
+
+        .sub-time { font-weight: 800; color: var(--maroon); font-size: 0.75rem; display: block; margin-bottom: 2px; }
+        .sub-topic { font-weight: 700; color: var(--charcoal); display: block; line-height: 1.3; }
+        .sub-person { font-size: 0.85rem; color: var(--pink); font-weight: 600; display: block; margin-top: 2px; }
+        
+        .panelists-box {
+            font-size: 0.8rem;
+            background: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px dashed var(--pink);
+            margin-top: 6px;
+        }
+
+        .panelists-box strong { color: var(--maroon); font-size: 0.75rem; }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            opacity: 0.6;
+            font-style: italic;
+            color: var(--maroon);
+        }
+
+        /* Floating Nav */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--maroon);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 10px 25px rgba(144, 39, 102, 0.4);
+            text-decoration: none;
+            z-index: 1000;
+            transition: var(--transition);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .fab.visible { opacity: 1; pointer-events: auto; }
+        .fab:hover { transform: translateY(-5px); background: var(--pink); }
+
+        @media (max-width: 600px) {
+            header { padding: 20px 10px; }
+            header h1 { font-size: 1.1rem; }
+            .tabs-nav { top: 125px; gap: 6px; }
+            .tab-btn { padding: 8px 10px; font-size: 0.8rem; }
+            .block-body { grid-template-columns: 1fr; }
+            .time-tag { font-size: 0.75rem; min-width: 80px; }
+            .block-title { font-size: 0.85rem; }
+            .time-header { padding: 12px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>SGPGI BREAST COURSE AND IAES MIDCON 2026</h1>
+        </div>
+        <p>Precision, Preservation and Personalization</p>
+        <div class="search-outer">
+            <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" id="searchInput" placeholder="Search faculty, session, topic..." onkeyup="handleSearch()">
+        </div>
+    </header>
+
+    <div class="tabs-nav" id="tabsNav">
+        <div class="tab-btn active" onclick="switchDay(1)">DAY 1</div>
+        <div class="tab-btn" onclick="switchDay(2)">DAY 2</div>
+        <div class="tab-btn" onclick="switchDay(3)">DAY 3</div>
+    </div>
+
+    <main class="container" id="scheduleContainer"></main>
+
+    <a href="#" class="fab" id="scrollTopBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </a>
+
+    <script>
+        const programData = [
+            {
+                day: 1, date: "3rd April 2026",
+                slots: [
+                    { time: "08:30 - 09:00 AM", title: "Registration", sessions: [{ title: "Registration & Breakfast", type: "break", venue: "Hotel Fortune Select" }] },
+                    { time: "09:00 - 09:05 AM", title: "Welcome", sessions: [{ title: "Welcome Address", type: "main", speakers: ["Dr Gaurav Agarwal", "Dr Sabaretnam M"] }] },
+                    { 
+                        time: "09:05 AM - 12:00 PM", 
+                        title: "Session 1 - Video Demos & Parallel Workshops", 
+                        sessions: [
+                            { 
+                                title: "Video Demonstration: Oncoplastic Breast Surgery", 
+                                type: "main", 
+                                venue: "Hall A",
+                                chairs: ["Dr Anand Mishra", "Dr Amar Deshpande", "Dr Ashwinee Rahalkar", "Dr V Seenu", "Dr Manish Kaushal", "Dr Mallika Dhanda", "Dr Manjula Rao", "Dr Naval Bansal", "Dr Aadarsh Raghavan", "Dr Amit Agarwal", "Dr Vedant Kabra", "Dr Mithun Ram"],
+                                subs: [
+                                    { time: "09:05 AM", topic: "Intro to oncoplastic breast techniques", person: "Dr Sanjit Kumar Agrawal" },
+                                    { time: "09:15 AM", topic: "Round block Technique", person: "Dr Kamal Kataria" },
+                                    { time: "09:25 AM", topic: "Grissoti technique", person: "Dr Dileep Hoysal" },
+                                    { time: "09:35 AM", topic: "Batwing Mastopexy", person: "Dr Anita Dhar" },
+                                    { time: "09:45 AM", topic: "Matrix Transposition", person: "Dr VC Ramya" },
+                                    { time: "09:55 AM", topic: "Surface Anatomy & Marking (chest wall perforators)", person: "Dr Sandra Krishnan" },
+                                    { time: "10:05 AM", topic: "LICAP Flap", person: "Dr Ishita Laroiya" },
+                                    { time: "10:15 AM", topic: "Lateral transposition flap", person: "Dr Vaishali Zamre" },
+                                    { time: "10:25 AM", topic: "LD Flap Reconstruction", person: "Dr Shalaka Joshi" },
+                                    { time: "10:35 AM", topic: "Therapeutic Mammoplasty", person: "Dr Sendhil Rajan (Virtual)" },
+                                    { time: "10:45 AM", topic: "TRAM Flap/ Autologous flap reconstruction", person: "Dr Amar Deshpande" },
+                                    { time: "10:55 AM", topic: "Implant-based Reconstruction with ADM", person: "Dr Roma Pradhan" },
+                                    { time: "11:05 AM", topic: "SLNB + Targeted Axillary Dissection (TAD)", person: "Dr Sanjay Kumar Yadav" },
+                                    { time: "11:15 AM", topic: "SLNB using fluorescent dyes (ICG/ Fluoresceine)", person: "Dr Suhani" },
+                                    { time: "11:25 AM", topic: "Reverse Axillary Mapping (S-Lympha)", person: "Dr Jay Anam" }
+                                ]
+                            },
+                            { 
+                                title: "Parallel: Pathology Workshop", 
+                                type: "parallel", 
+                                venue: "Dept. of Pathology, SGPGI",
+                                chairs: ["Dr Manoj Jain", "Dr Sushila Jaiswal", "Dr Ojas Gupta"],
+                                subs: [
+                                    { time: "09:00 AM", topic: "Biopsy procedure & treatment implications", person: "Dr Anjali Mishra" },
+                                    { time: "09:15 AM", topic: "B-coding & common pitfalls in reporting", person: "Dr Amanjit Bal" },
+                                    { time: "09:40 AM", topic: "Papillary lesions of the breast", person: "Dr Chanchal Rana" },
+                                    { time: "10:00 AM", topic: "Fibroepithelial & spindle cell lesions", person: "Dr Sushila Jaiswal" },
+                                    { time: "10:20 AM", topic: "Biomarker interpretation & updates", person: "Dr Amanjit Bal" },
+                                    { time: "11:05 AM", topic: "Digital pathology workflow & AI", person: "Dr Manoj Jain" },
+                                    { time: "11:45 AM", topic: "Case based WSI slide viewing", person: "Participants" }
+                                ]
+                            },
+                            { 
+                                title: "Parallel: RT Planning Workshop", 
+                                type: "parallel", 
+                                venue: "Dept. of Radiotherapy, SGPGI",
+                                chairs: ["Dr Punita Lal", "Dr Sushma Agarwal"],
+                                subs: [
+                                    { time: "10:05 AM", topic: "Planning aspects: Whole breast & chest wall radiation" },
+                                    { time: "10:45 AM", topic: "Tumour bed boost: Challenging cases" },
+                                    { time: "11:30 AM", topic: "Patient Counselling & CT simulation" }
+                                ]
+                            }
+                        ]
+                    },
+                    { time: "11:35 AM - 12:00 PM", title: "Tea Break", sessions: [{ title: "Tea Break", type: "break" }] },
+                    { 
+                        time: "12:00 - 12:40 PM", 
+                        title: "Session 2 - Minimally Invasive Breast Surgery", 
+                        sessions: [{ 
+                            title: "Video Demonstration: MIBS", 
+                            type: "main", 
+                            chairs: ["Dr Abhinav Arun Sonkar", "Dr Amar Deshpande", "Dr Anagha Zope"],
+                            subs: [
+                                { time: "12:00 PM", topic: "Robotic Skin-Sparing Mastectomy", person: "Dr Jayanti Thumsi (Virtual)" },
+                                { time: "12:10 PM", topic: "Endoscopic mastectomy", person: "Dr Sandip Bipte (Virtual)" },
+                                { time: "12:20 PM", topic: "Robotic Nipple-sparing Mastectomy", person: "Dr Naval Bansal" },
+                                { time: "12:30 PM", topic: "Robotic/Endoscopic Subcutaneous Mastectomy", person: "Dr Rajinder Kaur Saggu" }
+                            ]
+                        }]
+                    },
+                    { time: "12:40 - 13:00 PM", title: "Sponsored Session (Roche)", sessions: [{ title: "Redefining HER2+ Breast Cancer Care", type: "sponsored", speakers: ["Dr Abhishek Krishna"] }] },
+                    { time: "13:00 - 14:00 PM", title: "Lunch", sessions: [{ title: "Lunch", type: "break" }] },
+                    { 
+                        time: "14:00 - 16:30 PM", 
+                        title: "Session 3 - Workshops & Parallel UG Masterclass", 
+                        sessions: [
+                            { 
+                                title: "Hall B Workshops", 
+                                type: "main", 
+                                chairs: ["Dr Sanjay Kumar Yadav", "Dr Brijesh Singh"],
+                                subs: [
+                                    { time: "14:00 PM", topic: "Breast Ultrasound & Image-Guided interventions", person: "Dr Namita Mohindra" },
+                                    { time: "14:15 PM", topic: "Non-surgical interventions for breast lumps", person: "Dr Asmita Arya" },
+                                    { time: "14:30 PM", topic: "TIVAD (chemoport) implantation & maintenance", person: "Dr Dileep Hoysal" },
+                                    { time: "14:45 PM", topic: "Hands-on Workshops (3 stations)", person: "Faculty Team" }
+                                ]
+                            },
+                            { 
+                                title: "Parallel: Undergraduate Masterclass", 
+                                type: "parallel", 
+                                venue: "Telemedicine Auditorium, SGPGI",
+                                chairs: ["Dr Anurag Srivastava", "Dr Priyanka Rai", "Dr Atia Zaka ur Rab"],
+                                subs: [
+                                    { time: "13:30 PM", topic: "Introduction", person: "Dr Sabaretnam M" },
+                                    { time: "13:45 PM", topic: "Surgical Anatomy of the Breast", person: "Dr Anurag Srivastava" },
+                                    { time: "14:05 PM", topic: "Clinical Examination", person: "Dr Gitika Nanda" },
+                                    { time: "14:25 PM", topic: "Benign Breast Disorders", person: "Dr Priyanka Rai" },
+                                    { time: "14:45 PM", topic: "Nipple Discharge", person: "Dr Kushagra Gaurav" },
+                                    { time: "15:20 PM", topic: "Approach to a Breast Lump", person: "Dr Kul Ranjan Singh" },
+                                    { time: "15:40 PM", topic: "Carcinoma Breast -- Basics for UG", person: "Dr Atia Zaka ur Rab" },
+                                    { time: "16:00 PM", topic: "Principles of Management", person: "Dr Gaurav Agarwal" }
+                                ]
+                            }
+                        ]
+                    },
+                    { 
+                        time: "16:30 - 17:30 PM", 
+                        title: "Session 4 - Multidisciplinary Case Discussions (Hall A)", 
+                        sessions: [{ 
+                            title: "Collaboration with LEBS Club", 
+                            type: "main", 
+                            chairs: ["Dr Shagun Misra", "Dr Pooja Ramakant"],
+                            subs: [
+                                { topic: "Case 1: KGMU Team", person: "Panellists: Dr V Seenu, Dr VC Ramya, Dr Saurabh Mishra, Dr Sumaira Quayoom, Dr Amanjit Bal, Dr Asmita Arya, Dr Sunil Chowdhary" },
+                                { topic: "Case 2: Dept of Radiotherapy, SGPGI Team", person: "Panellists: Dr Manjula Rao, Dr Amar Deshpande, Dr Rohini Khurana, Dr Ajay Singh, Dr Vedant Kabra, Dr Chanchal Rana, Dr Ojas Gupta" }
+                            ]
+                        }]
+                    },
+                    { 
+                        time: "17:30 - 19:30 PM", 
+                        title: "Inauguration & SGPGI Breast Oration", 
+                        sessions: [{ 
+                            title: "Grand Inauguration Ceremony", 
+                            type: "main", 
+                            subs: [
+                                { time: "17:40 PM", topic: "Welcome address", person: "Dr Gaurav Agarwal" },
+                                { time: "17:50 PM", topic: "Book Release: Essentials of Breast Surgery", person: "Chief Guest. Intro by Dr Sabaretnam M" },
+                                { time: "17:55 PM", topic: "Address by Dean (Guest of Honour)", person: "Dr Shaleen Kumar" },
+                                { time: "18:05 PM", topic: "Presidential address", person: "Dr R K Dhiman (Director)" },
+                                { time: "18:15 PM", topic: "Inaugural address by Chief Guest", person: "Dr Amit K Ghosh (IAS)" },
+                                { time: "18:35 PM", topic: "SGPGI Breast Oration 2026: AI in Breast Cancer Care", person: "Dr Mikael Hartman (NUS Singapore)" },
+                                { time: "19:20 PM", topic: "Vote of thanks", person: "Dr Gyan Chand" }
+                            ]
+                        }]
+                    },
+                    { time: "19:30 PM onwards", title: "Entertainment & Gala Dinner", sessions: [{ title: "Gala Dinner", type: "break" }] }
+                ]
+            },
+            {
+                day: 2, date: "4th April 2026",
+                slots: [
+                    { time: "08:30 - 09:00 AM", title: "Breakfast", sessions: [{ title: "Breakfast at venue", type: "break" }] },
+                    { 
+                        time: "09:00 - 11:00 AM", 
+                        title: "Session 5 - EBC: Precision & Personalisation", 
+                        sessions: [
+                            { 
+                                title: "Main Hall A: EBC Tracks", 
+                                type: "main", 
+                                chairs: ["Dr Shashank Nigam", "Dr Akshay Anand", "Dr Deependra Narayan Singh"],
+                                subs: [
+                                    { time: "09:00 AM", topic: "Keynote: Should mastectomy not be offered to EBC anymore?", person: "Dr Navneet Kaur" },
+                                    { time: "09:15 AM", topic: "Panel: Management of axilla in EBC", person: "Mod: Dr Divya Dahiya. Panel: Dr Sandra Krishnan, Dr Rudradeep Banerjee, Dr Farheen Khan, Dr Ajeet Gandhi, Dr Kamal Kataria" },
+                                    { time: "09:55 AM", topic: "Debate: Omission of breast surgery after NACT in EBC", person: "For: Dr Avradeep Dutta. Against: Dr Dhritiman Maitra. Mod: Dr Anita Dhar" },
+                                    { time: "10:25 AM", topic: "Panel: Management of occult Breast Cancers", person: "Mod: Dr Vaishali Zamre. Panel: Dr Farhanul Huda, Dr Asmita Arya, Dr Chaithra Sonthineni, Dr Narendra Krishna, Dr Sasi Mouli" }
+                                ]
+                            },
+                            {
+                                title: "Parallel: Nursing Workshop",
+                                type: "parallel",
+                                venue: "Telemedicine Auditorium, SGPGI",
+                                chairs: ["Dr Gyan Chand", "Dr Radha K"],
+                                subs: [
+                                    { time: "09:40 AM", topic: "Session 1: Role of Nursing in early detection", person: "Dr Suchana Roy Bhowmik" },
+                                    { time: "09:50 AM", topic: "Session 2: Perioperative Nursing Care", person: "Mrs Shabana Khatun" },
+                                    { time: "10:00 AM", topic: "Session 3: Post-mastectomy exercise", person: "Dr Radha K" },
+                                    { time: "10:30 AM", topic: "Session 4: Care during Chemotherapy & RT", person: "Mr Md Yusuf Khan" },
+                                    { time: "11:00 AM", topic: "Session 5: Psychosocial & Survivorship care", person: "Dr Rashmi P John" }
+                                ]
+                            }
+                        ]
+                    },
+                    { 
+                        time: "11:15 AM - 12:40 PM", 
+                        title: "Session 6 - Locally Advanced Breast Cancer", 
+                        sessions: [{ 
+                            title: "Main Hall A: LABC Tracks", 
+                            type: "main", 
+                            chairs: ["Dr Abhinav Arun Sonkar", "Dr Chaithra Sonthineni", "Dr Nitish Gupta"],
+                            subs: [
+                                { time: "11:15 AM", topic: "Keynote: Is it safe to offer breast conservation to LABC?", person: "Dr Raouef A Bichoo" },
+                                { time: "11:30 AM", topic: "Debate: SLNB in LABC post NACT", person: "For: Dr Sarrah Idrees. Against: Dr Ganesh Bhat. Mod: Dr Divya Dahiya" },
+                                { time: "12:00 PM", topic: "Panel: Contentious issues in management of LABCs", person: "Mod: Dr Diptendra Sarkar. Panel: Dr Pooja Ramakant, Dr Navneet Tripathi, Dr Anagha Zope, Dr Megha Tandon, Dr Nitin Kumar, Dr Vedant Kabra" }
+                            ]
+                        }]
+                    },
+                    { time: "12:40 - 13:40 PM", title: "Poster Walk & Lunch", sessions: [{ title: "Lunch with Poster Walk", type: "break", venue: "Co-ordinators: Dr Sabaretnam M, Dr Spandana J" }] },
+                    { 
+                        time: "13:40 - 15:00 PM", 
+                        title: "Session 7 - Imaging & Pathology Case Studies", 
+                        sessions: [{ 
+                            title: "Cases - Vital Cogs of Care", 
+                            type: "main", 
+                            chairs: ["Dr Manoj Jain", "Dr Punita Lal", "Dr Archana Gupta", "Dr PK Pradhan"],
+                            subs: [
+                                { topic: "Case 1 & 2: Early Breast Cancer", person: "Presenters: Dr Megha Saxena, Dr Meenakshi Suhalka. Panelists: Dr Piyush Ranjan, Dr Amanjit Bal, Dr Asmita Arya, Dr Ojas Gupta, Dr Sushma Agarwal, Dr Amit Choudhary, Dr Aftab Hasan" },
+                                { topic: "Case 3 & 4: LABC", person: "Presenters: Dr Mithlesh Wanchoo, Dr Aakriti Yadav. Panelists: Dr Vivek Aggarwal, Dr Chanchal Rana, Dr Pallavi Prasad, Dr Bhanupriya, Dr Manish Ora, Dr Shagun Misra, Dr Surabhi Garg, Dr Bhuvan Chugh" }
+                            ]
+                        }]
+                    },
+                    { 
+                        time: "15:30 - 18:30 PM", 
+                        title: "Session 8 - Benign Disease & Parallel IAES MIDCON", 
+                        sessions: [
+                            { 
+                                title: "Main Hall A: Benign & Gynae Mastology", 
+                                type: "main", 
+                                chairs: ["Dr Sandeep Kumar", "Dr Atia Zaka ur Rab", "Dr Brijesh Singh"],
+                                subs: [
+                                    { time: "15:30 PM", topic: "Keynote: Revisiting the 'ANDI'", person: "Dr Anurag Srivastava" },
+                                    { time: "15:45 PM", topic: "Panel: Management of Granulomatous Mastitis", person: "Mod: Dr Manish Kaushal. Panel: Dr Sandeep Kumar, Dr Ashutosh Kothari, Dr Farah Arshad, Dr Swati Sattavan, Dr Gopal Puri, Dr Ojas Gupta, Dr Jyotsna Mehta, Dr Bhanupriya" },
+                                    { time: "16:25 PM", topic: "Debate: Observation vs Medical intervention in Mastalgia", person: "For: Dr Mallika Dhanda. Against: Dr Sasi Mouli. Mod: Dr Priyanka Rai" },
+                                    { 
+                                        time: "16:55 PM", 
+                                        topic: "Mastology for Gynaecologists Symposium", 
+                                        person: "Conv: Dr Sabaretnam M. Panel: Dr Rinelle Mascarenhas, Dr Kumari Sunaina, Dr Farah Arshad, Dr Abhishek Krishna, Dr Anchal Kesari, Dr Anjali Mishra, Dr Sangeeta, Dr Gyan Chand" 
+                                    }
+                                ]
+                            },
+                            { 
+                                title: "Parallel: IAES MIDCON", 
+                                type: "parallel", 
+                                venue: "Hall B, Hotel Fortune Select",
+                                chairs: ["Prof Gaurav Agarwal", "Prof Pooja Ramakant"],
+                                subs: [
+                                    { time: "15:00 PM", topic: "Microwave Ablation of Thyroid Nodules", person: "Inst: Dr Sanjay Kumar Yadav" },
+                                    { time: "16:30 PM", topic: "Video Symposium: Minimally Invasive Endocrine Surgery", person: "Mod: Dr Gyan Chand. Faculty: Dr Edisher Sikharulidze, Dr Muslumov Gurbankham, Dr Ngo Quoc Duy, Dr Shirley Liu" },
+                                    { time: "17:30 PM", topic: "Panel: IAES Guidelines - Thyroid Cancer", person: "Mods: Dr Anjali Mishra, Dr Pooja Ramakant. Panel: Dr Divya Dahiya, Dr Vivek Aggarwal, Dr Kul Ranjan Singh, Dr Gitika Nanda, Dr Sunil Barua" }
+                                ]
+                            }
+                        ]
+                    },
+                    { time: "18:45 - 19:00 PM", title: "Interactive Quiz", sessions: [{ title: "Interactive Quiz", type: "main", speakers: ["Dr Sabaretnam M", "Dr Rajni Kumari Sah"] }] },
+                    { time: "19:00 PM onwards", title: "IAES Alumni Dinner", sessions: [{ title: "IAES Midcon & Alumni Dinner", type: "break" }] }
+                ]
+            },
+            {
+                day: 3, date: "5th April 2026",
+                slots: [
+                    { time: "08:30 - 09:30 AM", title: "Session 9 - Posters", sessions: [{ title: "Podium presentation of selected posters (Top 6)", type: "main" }] },
+                    { 
+                        time: "09:30 - 10:55 AM", 
+                        title: "Session 10 - MIBS Symposium", 
+                        sessions: [{ 
+                            title: "Minimally Invasive Breast Surgery", 
+                            type: "main", 
+                            chairs: ["Dr Prateek Mehrotra", "Dr Pooja Ramakant"],
+                            subs: [
+                                { time: "09:30 AM", topic: "Keynote: MIBS -- Real benefit or hype?", person: "Dr Ashutosh Kothari" },
+                                { time: "09:45 AM", topic: "Panel: MIBS Current scenario in India", person: "Mod: Dr Anagha Zope. Panel: Dr Mukta Baxi, Dr Jayanti Thumsi, Dr Rajinder Kaur Saggu, Dr Ashutosh Kothari, Dr Sanjay Kumar Yadav, Dr Sandip Bipte" },
+                                { time: "10:25 AM", topic: "Debate: Should MIBS be offered to Indian patients?", person: "For: Dr Dileep Hoysal. Against: Dr Mithun Raam. Mod: Dr Sanjay Kumar Yadav" }
+                            ]
+                        }]
+                    },
+                    { 
+                        time: "10:55 AM - 12:40 PM", 
+                        title: "Session 11 - Metastatic Breast Cancer", 
+                        sessions: [{ 
+                            title: "Metastatic Breast Cancer Excellence", 
+                            type: "main", 
+                            chairs: ["Dr Munir Wani", "Dr Ajeet Gandhi", "Dr Ritesh Agarwal"],
+                            subs: [
+                                { time: "10:55 AM", topic: "Keynote: Role of surgery in breast primary in MBC", person: "Dr Vedant Kabra" },
+                                { time: "11:10 AM", topic: "Panel: Personalised therapy in MBC", person: "Mod: Dr Animesh Agrawal. Panel: Dr Treshita Dey, Dr Gaurav Gupta, Dr Aditya Elhence, Dr Kushagra Gaurav, Dr Avradeep Dutta, Dr Manish Kumar Gaur" },
+                                { time: "11:50 AM", topic: "Debate: Surgery of primary in oligometastatic disease", person: "For: Dr Chitresh Kumar. Against: Dr Goonj Johri (Virtual). Mod: Dr Shaleen Kumar" }
+                            ]
+                        }]
+                    },
+                    { 
+                        time: "12:40 - 13:20 PM", 
+                        title: "Session 12 - Young & Genetically Predisposed", 
+                        sessions: [{ 
+                            title: "Young & Hereditary B.C. Care", 
+                            type: "main", 
+                            chairs: ["Dr Nikhil Singh", "Dr Sunil Barua", "Dr Sushobhan Pradhan"],
+                            subs: [
+                                { topic: "Panel: Pregnancy associated BC, Fertility preservation, Prophylactic surgery", person: "Mod: Dr Anushree Vartak. Panel: Dr Mikael Hartman, Dr Chandan Kumar Jha, Dr Smitha Rao, Dr Ashish Jakhetiya, Dr Shashank Nigam, Dr Aadarsh Raghavan, Dr Kaushik Mandal, Dr Roma Pradhan, Dr Punita Lal" }
+                            ]
+                        }]
+                    },
+                    { 
+                        time: "13:20 - 13:50 PM", 
+                        title: "Session 13 - Optimising Outcomes", 
+                        sessions: [{ 
+                            title: "Prevention of Complications", 
+                            type: "main", 
+                            chairs: ["Dr Vivek Aggarwal", "Dr Akshay Anand", "Dr OP Prajapati"],
+                            subs: [
+                                { topic: "Panel: Prevention and management of post mastectomy complications", person: "Mod: Dr Kul Ranjan Singh. Panel: Dr Mukta Baxi, Dr Manish Kumar Gaur, Dr Navneet Tripathi, Dr Surabhi Garg, Dr Sushobhan Pradhan, Dr Wondwossen Amtataw" }
+                            ]
+                        }]
+                    },
+                    { time: "13:50 - 14:00 PM", title: "Valedictory", sessions: [{ title: "Awards & Valedictory Function", type: "main", subs: [{ topic: "Best poster, Quiz winners, Travel grants" }] }] }
+                ]
+            }
+        ];
+
+        let currentDay = 1;
+
+        function renderSchedule() {
+            const container = document.getElementById('scheduleContainer');
+            const dayData = programData.find(d => d.day === currentDay);
+            container.innerHTML = "";
+
+            dayData.slots.forEach((slot, idx) => {
+                const block = document.createElement('div');
+                block.className = 'time-block';
+                block.id = `slot-${idx}`;
+                
+                // Deep search indexing: including chairs, panelists, speakers, topics
+                const searchContent = JSON.stringify(slot).toLowerCase();
+
+                block.innerHTML = `
+                    <div class="time-header" onclick="toggleBlock(this)">
+                        <div class="time-header-left">
+                            <span class="time-tag">${slot.time}</span>
+                            <span class="block-title">${slot.title}</span>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </div>
+                    <div class="block-body" data-search='${searchContent}'>
+                        ${slot.sessions.map(sess => `
+                            <div class="session-card ${sess.type}">
+                                <div class="status-badge type-${sess.type}">${sess.type}</div>
+                                <div class="session-title">${sess.title}</div>
+                                ${sess.venue ? `<div class="session-venue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${sess.venue}</div>` : ''}
+                                
+                                ${sess.chairs ? `
+                                    <div class="chairpersons">
+                                        <strong>Chairpersons / Conveners:</strong>
+                                        ${sess.chairs.join(", ")}
+                                    </div>
+                                ` : ''}
+
+                                ${sess.speakers ? `<div class="sub-person"><strong>Lead Faculty:</strong> ${sess.speakers.join(", ")}</div>` : ''}
+                                
+                                ${sess.subs ? `
+                                    <div class="sub-list">
+                                        ${sess.subs.map(sub => `
+                                            <div class="sub-item">
+                                                ${sub.time ? `<span class="sub-time">${sub.time}</span>` : ''}
+                                                <span class="sub-topic">${sub.topic}</span>
+                                                ${sub.person ? `<span class="sub-person">${sub.person}</span>` : ''}
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(block);
+            });
+        }
+
+        function toggleBlock(header) {
+            header.parentElement.classList.toggle('collapsed');
+        }
+
+        function switchDay(day) {
+            currentDay = day;
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach((tab, index) => {
+                tab.classList.toggle('active', index + 1 === day);
+            });
+            renderSchedule();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const blocks = document.querySelectorAll('.time-block');
+            let foundAny = false;
+
+            blocks.forEach(block => {
+                const body = block.querySelector('.block-body');
+                const content = body.getAttribute('data-search');
+                
+                if (content.includes(query)) {
+                    block.style.display = 'block';
+                    if (query.length > 2) {
+                        block.classList.remove('collapsed'); // Auto-expand on meaningful search
+                    }
+                    foundAny = true;
+                } else {
+                    block.style.display = 'none';
+                }
+            });
+
+            // Empty state handling
+            let existingMsg = document.getElementById('search-empty-msg');
+            if (!foundAny) {
+                if (!existingMsg) {
+                    const msg = document.createElement('div');
+                    msg.id = 'search-empty-msg';
+                    msg.className = 'empty-state';
+                    msg.innerHTML = `No results found for "${query}". Try searching by department or faculty name.`;
+                    document.getElementById('scheduleContainer').appendChild(msg);
+                }
+            } else if (existingMsg) {
+                existingMsg.remove();
+            }
+        }
+
+        // Floating Action Button
+        window.onscroll = function() {
+            const fab = document.getElementById('scrollTopBtn');
+            if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+                fab.classList.add('visible');
+            } else {
+                fab.classList.remove('visible');
+            }
+        }
+
+        // Scroll to top functionality
+        document.getElementById('scrollTopBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Initial Render
+        renderSchedule();
+    </script>
+</body>
+</html>
